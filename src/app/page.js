@@ -1,103 +1,142 @@
-import Image from "next/image";
-
+"use client";
+import "./index.css";
+import { useState } from "react";
+import ShortUniqueId from "short-unique-id";
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.js
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const [state, setState] = useState("All");
+  const [todos, SetTodos] = useState([]);
+  const uid = new ShortUniqueId();
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+  const [inputValue, setinputvalue] = useState("");
+  const handleChangeAllButton = () => {
+    setState("All");
+  };
+  const handleChangeActiveButton = () => {
+    setState("Active");
+  };
+  const handleChangeCompButton = () => {
+    setState("Complete");
+  };
+  const handleDeletebtn = (id) => {
+    SetTodos(todos.filter((todos) => todos.id !== id));
+  };
+  const ClearCompleteAll = () => {
+    SetTodos(todos.filter((todo) => todo.status !== "Complete"));
+  };
+  const handleInputvalue = (event) => {
+    setinputvalue(event.target.value);
+  };
+  const handleaddbutton = () => {
+    if (!inputValue.trim()) return;
+    const uidWithTimestamp = uid.stamp(32);
+    SetTodos([
+      ...todos,
+      { todo: inputValue, status: "Active", id: uidWithTimestamp },
+    ]);
+    setinputvalue("");
+  };
+  const handlechekbox = (id) => {
+    const newTodo = todos.map((todo) =>
+      todo.id == id
+        ? { ...todo, status: todo.status == "Active" ? "Complete" : "Active" }
+        : todo
+    );
+    SetTodos(newTodo);
+  };
+
+  const filteredTodo =
+    state === "All" ? todos : todos.filter((todo) => todo.status == state);
+
+  console.log(state);
+  console.log(inputValue);
+  console.log("todos", todos);
+
+  return (
+    <div className="container">
+      <div className="lion">
+        <div className="tiger">
+          <div className="sheep">
+            <h2 className="lamb">To-Do list</h2>
+          </div>
+          <div className="leopard">
+            <input
+              className="goat"
+              placeholder="add a new task..."
+              onChange={handleInputvalue}
+              value={inputValue}
+            ></input>
+            <button onClick={handleaddbutton} className="add">
+              add
+            </button>
+          </div>
+          <div className="camel">
+            <button
+              style={{ backgroundColor: state === "ALL" ? "blue" : "#f5f5f5" }}
+              onClick={handleChangeAllButton}
+              className="btn1"
+            >
+              ALL
+            </button>
+            <button
+              style={{ backgroundColor: state === "Active" ? "blue" : "white" }}
+              onClick={handleChangeActiveButton}
+              className="btn2"
+            >
+              Active
+            </button>
+            <button
+              style={{
+                backgroundColor: state === "Complete" ? "blue" : "white",
+              }}
+              onClick={handleChangeCompButton}
+              className="btn3"
+            >
+              Complete
+            </button>
+          </div>
+          <div className="cow">
+            {todos.length === 0 && (
+              <button className="colt"> No tasks yet. Add one above!</button>
+            )}
+            {filteredTodo.map((todo) => {
+              return (
+                <div className="bembi" key={todo.id}>
+                  <div className="deep">
+                    <input
+                      type="checkbox"
+                      checked={todo.status == "Complete" ? true : false}
+                      onChange={() => handlechekbox(todo.id)}
+                      className="input"
+                    />
+                    {todo.todo}
+                  </div>
+                  <button
+                    onClick={() => handleDeletebtn(todo.id)}
+                    className="calf"
+                  >
+                    Delete
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+          {todos.length !== 0 && (
+            <div className="undifined">
+              <span className="count">
+                {todos.filter((todo) => todo.status === "Complete").length} of{" "}
+                {todos.length} task completed
+              </span>
+              <button className="mount" onClick={ClearCompleteAll}>
+                Clear completed
+              </button>
+            </div>
+          )}{" "}
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+        <div className="thorn">
+          <p className="shill">Powered by</p>
+          <p className="shill2">Pinecone academy</p>
+        </div>
+      </div>
     </div>
   );
 }

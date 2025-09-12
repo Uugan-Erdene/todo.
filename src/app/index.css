@@ -1,0 +1,145 @@
+.container {
+  background-color: #f7f7f7;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.lion {
+  color: black;
+  width: 377px;
+  min-height: 290px;
+  background-color: white;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  padding-top: 30px;
+}
+.tiger {
+  font-family: Arial, Helvetica, sans-serif;
+  gap: 20px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+.sheep {
+  display: flex;
+  justify-content: center;
+}
+.lamb {
+  display: flex;
+  justify-content: center;
+}
+.leopard {
+  gap: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+.goat {
+  width: 240px;
+  height: 40px;
+  border: 1px solid;
+  gap: 10px;
+  border-radius: 6px;
+}
+.add {
+  width: 59px;
+  height: 40px;
+  background-color: #3c82f6;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+}
+.camel {
+  gap: 10px;
+  display: flex;
+  justify-content: center;
+}
+.btn1 {
+  width: 38px;
+  height: 32px;
+  background-color: #3c82f6;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.btn2 {
+  width: 60px;
+  height: 32px;
+  background-color: #f3f4f6;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.btn3 {
+  width: 87px;
+  height: 32px;
+  background-color: #f3f4f6;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.bembi {
+  width: 345px;
+  height: 49px;
+  background-color: #f9fafb;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+.deep {
+  font-size: medium;
+}
+.input {
+  margin-left: 6px;
+  width: 20px;
+  height: 20px;
+  background-color: #0275ff;
+  color: blue;
+}
+.cow {
+  font-family: Arial, Helvetica, sans-serif;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 5px;
+}
+.colt {
+  color: #6b7280;
+}
+.calf {
+  width: 67px;
+  height: 30px;
+  background-color: #fef2f2;
+  color: red;
+  border-radius: 6px;
+  display: flex;
+  justify-content: center;
+  cursor: pointer;
+}
+.thorn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 20px;
+  font-size: 14px;
+}
+.shill {
+  color: #6b7280;
+}
+.shill2 {
+  color: #3b73ed;
+}
+.undifined {
+  display: flex;
+  gap: 70px;
+}
+.count {
+  color: #6b7280;
+}
+.mount {
+  color: #ef4444;
+  cursor: pointer;
+}
